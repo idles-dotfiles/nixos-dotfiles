@@ -67,7 +67,7 @@
       settings = {
         main = {
           capslock = "esc";
-          right = "up";
+          #right = "up";
         };
       };
     };
@@ -126,7 +126,7 @@
         ];
       };
 
-      podman = {
+      docker = {
         enable = true;
         packages.enable = true;
       };

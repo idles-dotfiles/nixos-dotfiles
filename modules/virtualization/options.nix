@@ -10,12 +10,12 @@
       description = "The user to run virtualization services as.";
     };
 
-    # podman
-    podman = {
-      enable = lib.mkEnableOption "Podman support";
+    # docker
+    docker = {
+      enable = lib.mkEnableOption "Docker support";
 
       packages = {
-        enable = lib.mkEnableOption "relevant Podman packages";
+        enable = lib.mkEnableOption "relevant Docker packages";
       };
     };
 
