@@ -24,6 +24,7 @@
     ../../modules/bitwarden
     ../../modules/music
     ../../modules/sunshine
+    ../../modules/epomaker
 
     # Desktop
     ../../desktops/plasma
