@@ -12,7 +12,7 @@ in
 {
   config = lib.mkIf cfg.enable {
     environment.systemPackages = with pkgs; [
-      opencode
+      claude-code
       inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 
