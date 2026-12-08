@@ -101,15 +101,6 @@
             18789
           ];
         };
-        extraHosts = [
-          {
-            ip_address = "192.168.1.60";
-            hostname = "laptop";
-          }
-        ];
-        nameservers = [
-          "192.168.1.58"
-        ];
       };
       tailscale.enable = true;
     };

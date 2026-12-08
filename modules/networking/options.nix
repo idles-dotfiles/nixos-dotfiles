@@ -59,9 +59,8 @@
         type = with lib.types; listOf str;
 
         default = [
-          "192.168.1.193"
-          "1.1.1.1"
-          "1.0.0.1"
+          "10.0.1.11"
+          "10.0.1.24"
         ];
         description = "DNS Resolvers for System";
       };
