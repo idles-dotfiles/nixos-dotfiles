@@ -81,11 +81,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796052111,
-        "narHash": "sha256-rWzUQ1e/cnNFlAbx82L8IqGdCKsIqx+wlVWafnDLX50=",
+        "lastModified": 1796560942,
+        "narHash": "sha256-mWkxSXg0ZMNZpbHUOs+HnsLgpd2QrQ/o8NorG6qF09I=",
         "owner": "B-Shinchan",
         "repo": "claude-desktop-nixos",
-        "rev": "02db38d2f097d3d275a6e629aeeb488232f1ee7e",
+        "rev": "21e06e3cbb415abf27413573b27ddb94009eeac4",
         "type": "github"
       },
       "original": {
@@ -232,11 +232,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796026689,
-        "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
+        "lastModified": 1796676218,
+        "narHash": "sha256-EyuYIgWgkbFl8xgHlIFr/5bZLhodge8AYVWKnc/bGm8=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
+        "rev": "4c5311618475463ea759d4a6f8db95e135e665e4",
         "type": "github"
       },
       "original": {
@@ -600,11 +600,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796442876,
-        "narHash": "sha256-VjVgiw06w0p7noFCoSdJb61D+RtM8mHN+z3WCBzjlGA=",
+        "lastModified": 1796619730,
+        "narHash": "sha256-oTnQZxyHhr3Gi29Qv6jkeM8pAI1H3qezzf3M7te2+pQ=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "40c962e04f1b4b9cc9d3c2cbffd353671569e064",
+        "rev": "b477e688fdb29844e805cc87dd2417875fbdb853",
         "type": "github"
       },
       "original": {
@@ -998,11 +998,11 @@
         "rust-overlay": "rust-overlay_4"
       },
       "locked": {
-        "lastModified": 1796498772,
-        "narHash": "sha256-boxI62qoYs6DiE5wGCoWA4q1NNByW8hDwPpA3cTwdA8=",
+        "lastModified": 1796687127,
+        "narHash": "sha256-Fgg+943Wuf0YP62LspfWK8n53Mnz0uQnHX8XJ+/3EIY=",
         "owner": "sonorahq",
         "repo": "sonora",
-        "rev": "01a15fed85d1555bb0183899f5e5ac8db086103d",
+        "rev": "3fa8fe6f5b4364865ba00cc5a47b816abf2c747e",
         "type": "github"
       },
       "original": {
@@ -1094,11 +1094,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794919665,
-        "narHash": "sha256-4ORg2vApKKBYe0q2wdcxXky6ylSpS8iEHZ2Si7TIXS0=",
+        "lastModified": 1796520516,
+        "narHash": "sha256-3JDA0d+CCYfgbAE7mW0ljL+DaHelJDny+7h66OwU5jc=",
         "owner": "eklonofficial",
         "repo": "Vice",
-        "rev": "febbaa015ce78f0eb02e91a1bef5c853bcf5605f",
+        "rev": "4c629049100083a3cd394860499e251da28fde69",
         "type": "github"
       },
       "original": {
