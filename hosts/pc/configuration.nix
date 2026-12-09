@@ -15,7 +15,7 @@
     ../../modules/bluetooth
     ../../modules/gaming
     ../../modules/virtualization
-    ../../modules/ollama
+    # ../../modules/ollama
     ../../modules/development
     ../../modules/development/claude.nix
     ../../modules/development/go.nix

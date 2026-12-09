@@ -27,6 +27,8 @@ in
 
     time.timeZone = "America/Chicago";
 
+    services.journald.settings.Journal.SystemMaxUse = "200M";
+
     programs.${cfg.user.shell}.enable = true;
 
     users.users.${cfg.user.name} = with cfg.user; {
@@ -58,7 +60,6 @@ in
       git-credential-manager
       gnupg
       yazi
-      jujutsu
       glow
 
       inputs.silicate.packages.${system}.default

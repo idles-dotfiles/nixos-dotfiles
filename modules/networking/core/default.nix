@@ -31,6 +31,9 @@ in
         DNSOverTLS = "true";
         domains = [ "~." ];
         fallbackDns = cfg.nameservers;
+
+        # Avahi handles mDNS; running both causes endless hostname-conflict log spam
+        MulticastDNS = false;
       };
 
     };
