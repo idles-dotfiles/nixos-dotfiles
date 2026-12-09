@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 # Udev rules from Epomaker's web driver (setup-epomaker-all.sh).
 # Installed as a 70-* rules file: TAG+="uaccess" must run before
@@ -89,9 +94,15 @@ let
     ''SUBSYSTEM=="hidraw", ATTRS{idVendor}=="${vendor}", ATTRS{idProduct}=="${product}", TAG+="uaccess"'';
 in
 {
-  services.udev.packages = [
-    (pkgs.writeTextDir "lib/udev/rules.d/70-epomaker-all.rules" (
-      builtins.concatStringsSep "\n" (map mkRule devices) + "\n"
-    ))
-  ];
+  options.workstation.epomaker = {
+    enable = lib.mkEnableOption "udev rules for Epomaker's web keyboard driver";
+  };
+
+  config = lib.mkIf config.workstation.epomaker.enable {
+    services.udev.packages = [
+      (pkgs.writeTextDir "lib/udev/rules.d/70-epomaker-all.rules" (
+        builtins.concatStringsSep "\n" (map mkRule devices) + "\n"
+      ))
+    ];
+  };
 }

@@ -9,26 +9,9 @@
     ./hardware-configuration.nix
     inputs.home-manager.nixosModules.default
 
-    # Modules
-    ../../modules/core
-    ../../modules/networking
-    ../../modules/bluetooth
-    ../../modules/gaming
-    ../../modules/virtualization
-    # ../../modules/ollama
-    ../../modules/development
-    ../../modules/development/claude.nix
-    ../../modules/development/go.nix
-    ../../modules/additionalUsers/aariz.nix
-    ../../modules/obs
-    ../../modules/bitwarden
-    ../../modules/music
-    ../../modules/sunshine
-    ../../modules/epomaker
-
-    # Desktop
-    ../../desktops/plasma
-    ../../desktops/hyprland
+    # All modules are opt-in via `workstation.*` options below
+    ../../modules
+    ../../desktops
   ];
 
   environment.systemPackages = with pkgs; [
@@ -123,7 +106,7 @@
         packages.enable = true;
       };
 
-      lima.enable = true;
+      lima.enable = false;
     };
 
     development = {
@@ -143,6 +126,24 @@
       enable = true;
       macro.enable = true;
     };
+
+    desktops = {
+      plasma.enable = true;
+      hyprland.enable = true;
+      xfce.enable = false;
+    };
+
+    bluetooth.enable = true;
+    obs.enable = true;
+    sunshine.enable = true;
+
+    ollama = {
+      enable = false;
+      acceleration = "rocm";
+    };
+
+    epomaker.enable = true;
+    additionalUsers.aariz.enable = true;
 
     bitwarden.enable = true;
     music.enable = true;

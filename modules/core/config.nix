@@ -43,7 +43,7 @@ in
       shell = pkgs.${shell};
     };
 
-    nixpkgs.config.allowUnfree = true;
+    nixpkgs.config.allowUnfree = cfg.allowUnfree;
 
     environment.systemPackages = with pkgs; [
       gitFull

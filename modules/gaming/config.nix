@@ -46,7 +46,7 @@ in
         KERNEL=="uinput", GROUP="input", MODE="0660"
       '';
 
-      users.users.river.extraGroups = [ "input" ];
+      users.users.${config.workstation.core.user.name}.extraGroups = [ "input" ];
     })
   ];
 }

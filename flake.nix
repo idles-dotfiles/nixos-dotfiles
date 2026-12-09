@@ -80,7 +80,6 @@
 
               users = {
                 river = import ./home/river;
-                aariz = import ./home/aariz;
               };
             };
           }

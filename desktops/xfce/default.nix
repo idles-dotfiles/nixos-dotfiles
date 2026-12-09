@@ -1,8 +1,13 @@
-{ pkgs, ... }:
-
+{ config, lib, ... }:
 {
-  services.xserver.enable = true;
+  options.workstation.desktops.xfce = {
+    enable = lib.mkEnableOption "the XFCE desktop with LightDM";
+  };
 
-  services.xserver.desktopManager.xfce.enable = true;
-  services.xserver.displayManager.lightdm.enable = true;
+  config = lib.mkIf config.workstation.desktops.xfce.enable {
+    services.xserver.enable = true;
+
+    services.xserver.desktopManager.xfce.enable = true;
+    services.xserver.displayManager.lightdm.enable = true;
+  };
 }
