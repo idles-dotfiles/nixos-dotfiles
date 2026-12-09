@@ -12,6 +12,9 @@
     pinentry-program ${pkgs.pinentry-qt}/bin/pinentry
   '';
 
+  # Terminal fallback for SSH/TTY sessions where pinentry-qt can't show
+  home.packages = [ pkgs.pinentry-curses ];
+
   programs.gpg = {
     enable = true;
     settings = {

@@ -60,7 +60,11 @@ in
       git-credential-manager
       gnupg
       yazi
-      glow
+      fastfetch
+      cmatrix
+      aria2
+      wine64Packages.waylandFull
+      winetricks
 
       inputs.silicate.packages.${system}.default
       inputs.herdr.packages.${system}.default
@@ -89,6 +93,9 @@ in
     };
 
     programs.nix-ld.enable = true;
+
+    # Also opens UDP 60000-61000 for mosh sessions
+    programs.mosh.enable = true;
 
     i18n = {
       defaultLocale = "en_US.UTF-8";

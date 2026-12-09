@@ -15,5 +15,7 @@
     ./music
     ./sunshine
     ./epomaker
+    ./element
+    ./termius
   ];
 }

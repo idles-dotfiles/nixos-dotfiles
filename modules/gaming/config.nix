@@ -15,7 +15,7 @@ in
         steam
         xterm
         prismlauncher
-        nvtopPackages.amd
+        nvtop
       ];
 
       programs.steam = {
@@ -40,6 +40,8 @@ in
     })
 
     (lib.mkIf cfg.macro.enable {
+      environment.systemPackages = [ pkgs.xclicker ];
+
       boot.kernelModules = [ "uinput" ];
 
       services.udev.extraRules = ''

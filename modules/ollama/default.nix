@@ -49,5 +49,8 @@ in
     };
 
     networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
+
+    # Watch GPU load while models run
+    environment.systemPackages = [ pkgs.nvtop ];
   };
 }

@@ -39,7 +39,10 @@ in
       plugins = cfg.plugins;
     };
 
-    environment.systemPackages = lib.optionals cfg.graphicsTools.enable (
+    environment.systemPackages = [
+      pkgs.kdePackages.kdenlive
+    ]
+    ++ lib.optionals cfg.graphicsTools.enable (
       with pkgs;
       [
         gimp

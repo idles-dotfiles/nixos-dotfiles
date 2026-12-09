@@ -23,6 +23,7 @@ in
       nodejs
       obsidian
       zed-editor
+      github-cli
     ];
 
     # Nix LSP

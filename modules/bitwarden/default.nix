@@ -1,5 +1,8 @@
 { ... }:
 
 {
-  imports = [ ./config.nix ./options.nix ];
+  imports = [
+    ./config.nix
+    ./options.nix
+  ];
 }

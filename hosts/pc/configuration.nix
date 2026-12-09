@@ -14,34 +14,6 @@
     ../../desktops
   ];
 
-  environment.systemPackages = with pkgs; [
-    stow
-    termius
-    kdePackages.partitionmanager
-    python3
-    fastfetch
-    localsend
-    nvtopPackages.amd
-    pinentry-curses
-    github-copilot-cli
-    xclicker
-    slack
-    mosh
-    code-cursor
-    kdePackages.kdenlive
-    kdePackages.kwallet
-    kdePackages.kwallet-pam
-    element-desktop
-    cmatrix
-    rustdesk-flutter
-    wine64Packages.waylandFull
-    winetricks
-    aria2
-    github-cli
-  ];
-
-  programs.kdeconnect.enable = true;
-
   services.keyd = {
     enable = true;
 
@@ -147,6 +119,9 @@
 
     bitwarden.enable = true;
     music.enable = true;
+
+    element.enable = true;
+    termius.enable = true;
   };
   programs.nix-ld.libraries = with pkgs; [
     brotli
@@ -167,4 +142,6 @@
     enableAllFirmware = true;
     enableRedistributableFirmware = true;
   };
+
+  programs.localsend.enable = true;
 }
