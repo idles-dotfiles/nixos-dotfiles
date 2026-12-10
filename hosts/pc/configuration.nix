@@ -123,6 +123,7 @@
     element.enable = true;
     termius.enable = true;
   };
+
   programs.nix-ld.libraries = with pkgs; [
     brotli
     stdenv.cc.cc.lib
@@ -167,5 +168,4 @@
     "x-scheme-handler/ftp" = "filezilla-sftp-handler.desktop";
   };
 
-  programs.localsend.enable = true;
 }
