@@ -38,6 +38,7 @@
     environment.systemPackages = with pkgs.kdePackages; [
       kio-admin
       partitionmanager
+      plasma-vault
     ];
   };
 }
