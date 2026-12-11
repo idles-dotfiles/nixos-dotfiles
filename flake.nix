@@ -38,8 +38,9 @@
     };
 
     sonora = {
+      # No nixpkgs follows: sonora's own pin is what sonora.cachix.org builds,
+      # so following ours would force a local Rust build on every update.
       url = "github:sonorahq/sonora";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     vice = {

@@ -12,6 +12,8 @@
     # All modules are opt-in via `workstation.*` options below
     ../../modules
     ../../desktops
+    # Imported here rather than in modules/default.nix; enabled via workstation.lmstudio below
+    ../../modules/lmstudio/lmstudio.nix
   ];
 
   services.keyd = {
@@ -122,6 +124,7 @@
 
     element.enable = true;
     termius.enable = true;
+    lmstudio.enable = true;
   };
 
   programs.nix-ld.libraries = with pkgs; [

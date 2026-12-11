@@ -11,9 +11,18 @@ if status is-interactive
     export PATH="$HOME/.npm-global/bin:$PATH"
 
     alias kubectx='kubectl config use-context'
-    alias nrs='sudo nixos-rebuild switch --flake /home/river/nixos-dotfiles#pc'
+    # Build as the user with rom drawing the graph; sudo only for activation.
+    # `sudo -v` asks for the password up front so the prompt never lands
+    # in the middle of rom's live output.
+    function nrs --description 'nixos-rebuild switch, monitored by rom'
+        sudo -v; or return 1
+        nixos-rebuild switch --sudo --flake /home/river/nixos-dotfiles#pc \
+            --log-format internal-json $argv &| rom
+        set -l st $pipestatus
+        test $st[1] -eq 0 -a $st[2] -eq 0
+    end
     alias update='nix flake update --flake /home/river/nixos-dotfiles'
-    alias upgrade='update && nrs'
+    alias upgrade='update; and nrs'
     alias clean='sudo nix-collect-garbage -d'
     alias config="nvim /home/river/nixos-dotfiles/hosts/pc/configuration.nix"
 

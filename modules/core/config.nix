@@ -65,6 +65,7 @@ in
       aria2
       wine64Packages.waylandFull
       winetricks
+      rom
 
       inputs.silicate.packages.${system}.default
       inputs.herdr.packages.${system}.default
@@ -89,6 +90,12 @@ in
           "flakes"
         ];
         auto-optimise-store = true;
+        # Prebuilt sonora binaries; only hits while sonora keeps its own
+        # nixpkgs pin (no `follows` in flake.nix).
+        extra-substituters = [ "https://sonora.cachix.org" ];
+        extra-trusted-public-keys = [
+          "sonora.cachix.org-1:qbPeDsvZPbwUWHpQS5Oe0bjz5oHAVscHem+MCzwrc9Q="
+        ];
       };
     };
 
