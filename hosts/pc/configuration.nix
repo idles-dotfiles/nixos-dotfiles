@@ -17,7 +17,7 @@
   ];
 
   services.keyd = {
-    enable = true;
+    enable = false;
 
     keyboards.default = {
       ids = [ "*" ];
@@ -25,7 +25,6 @@
       settings = {
         main = {
           capslock = "esc";
-          #right = "up";
         };
       };
     };
@@ -38,6 +37,7 @@
       kernel = "latest";
       allowUnfree = true;
       ssh.permitRootLogin = true;
+      zram.enable = true;
 
       user = {
         name = "river";
@@ -125,6 +125,13 @@
     element.enable = true;
     termius.enable = true;
     lmstudio.enable = true;
+
+    immich-ml = {
+      enable = true;
+      # Keep in step with the Immich server's version
+      version = "v3.4.2";
+      allowedSources = [ "10.0.1.18" ];
+    };
   };
 
   programs.nix-ld.libraries = with pkgs; [

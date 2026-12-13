@@ -1,6 +1,7 @@
 {
   inputs,
   config,
+  lib,
   pkgs,
   shared,
   ...
@@ -118,6 +119,12 @@ in
         LC_TELEPHONE = "en_US.UTF-8";
         LC_TIME = "en_US.UTF-8";
       };
+    };
+
+    zramSwap = lib.mkIf cfg.zram.enable {
+      enable = true;
+      algorithm = "zstd";
+      memoryPercent = cfg.zram.memoryPercent;
     };
 
     security.rtkit.enable = true;

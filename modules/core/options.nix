@@ -44,5 +44,15 @@
     ssh = {
       permitRootLogin = lib.mkEnableOption "root SSH login";
     };
+
+    zram = {
+      enable = lib.mkEnableOption "compressed swap in RAM (zram)";
+
+      memoryPercent = lib.mkOption {
+        type = lib.types.ints.between 1 200;
+        default = 50;
+        description = "Max size of the zram device as a percentage of total RAM (uncompressed)";
+      };
+    };
   };
 }

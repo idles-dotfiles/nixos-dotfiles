@@ -17,5 +17,6 @@
     ./epomaker
     ./element
     ./termius
+    ./immich-ml
   ];
 }
