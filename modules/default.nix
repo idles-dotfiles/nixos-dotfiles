@@ -19,5 +19,6 @@
     ./termius
     ./immich-ml
     ./timeshift
+    ./backup
   ];
 }

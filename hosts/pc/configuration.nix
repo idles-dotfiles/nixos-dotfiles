@@ -135,6 +135,14 @@
 
     # Local Timeshift snapshots of / (rsync mode on ext4), kept in /timeshift
     timeshift.enable = true;
+
+    # Nightly restic backups of /home to rest-server on the NAS (10.0.1.12).
+    # Before enabling, create /etc/nixos-secrets/restic-password and
+    # /etc/nixos-secrets/restic-rest-auth (see modules/backup/default.nix).
+    backup = {
+      enable = false;
+      restUser = "pc";
+    };
   };
 
   programs.nix-ld.libraries = with pkgs; [
