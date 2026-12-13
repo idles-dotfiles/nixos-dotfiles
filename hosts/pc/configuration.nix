@@ -132,6 +132,9 @@
       version = "v3.4.2";
       allowedSources = [ "10.0.1.18" ];
     };
+
+    # Local Timeshift snapshots of / (rsync mode on ext4), kept in /timeshift
+    timeshift.enable = true;
   };
 
   programs.nix-ld.libraries = with pkgs; [

@@ -18,5 +18,6 @@
     ./element
     ./termius
     ./immich-ml
+    ./timeshift
   ];
 }
