@@ -124,7 +124,10 @@
 
     element.enable = true;
     termius.enable = true;
-    lmstudio.enable = true;
+    lmstudio = {
+      enable = true;
+      package = pkgs.lmstudio;
+    };
 
     immich-ml = {
       enable = true;
