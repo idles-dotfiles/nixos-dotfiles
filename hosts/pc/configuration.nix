@@ -116,6 +116,12 @@
       acceleration = "rocm";
     };
 
+    # Web UI at http://localhost:8188; models live in /var/lib/comfyui/models
+    comfyui = {
+      enable = true;
+      acceleration = "rocm";
+    };
+
     epomaker.enable = true;
     additionalUsers.aariz.enable = true;
 

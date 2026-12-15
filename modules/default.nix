@@ -8,6 +8,7 @@
     ./gaming
     ./virtualization
     ./ollama
+    ./comfyui
     ./development
     ./additionalUsers/aariz.nix
     ./obs
