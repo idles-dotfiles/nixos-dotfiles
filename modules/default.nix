@@ -18,6 +18,7 @@
     ./epomaker
     ./element
     ./termius
+    ./sftp
     ./immich-ml
     ./timeshift
     ./backup
