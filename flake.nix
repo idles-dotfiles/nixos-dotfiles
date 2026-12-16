@@ -50,6 +50,10 @@
 
     claude-desktop = {
       url = "github:B-Shinchan/claude-desktop-nixos";
+    };
+
+    look = {
+      url = "github:kunkka19xx/look";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -59,6 +63,7 @@
       nixpkgs,
       home-manager,
       vice,
+      look,
       ...
     }@inputs:
     let
@@ -72,6 +77,7 @@
           ./hosts/pc/configuration.nix
           vice.nixosModules.default
           home-manager.nixosModules.default
+          look.nixosModules.default
           {
             home-manager = {
               useGlobalPkgs = true;

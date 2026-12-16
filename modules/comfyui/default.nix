@@ -52,8 +52,8 @@ in
         "video"
       ];
       # Let the comfyui group manage /var/lib/comfyui, so models can be dropped
-      # in and outputs opened without sudo. Setgid keeps new files in the group.
-      StateDirectoryMode = lib.mkForce "2770";
+      # in and outputs opened without sudo.
+      StateDirectoryMode = lib.mkForce "0770";
       UMask = "0002";
     };
 
