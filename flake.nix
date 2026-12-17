@@ -56,6 +56,11 @@
       url = "github:kunkka19xx/look";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    epic-games-launcher = {
+      url = "github:danielbodart/epic-games-launcher";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

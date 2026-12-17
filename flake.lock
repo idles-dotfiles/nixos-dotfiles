@@ -243,6 +243,26 @@
         "type": "github"
       }
     },
+    "epic-games-launcher": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797241206,
+        "narHash": "sha256-gNmrP+t7/bUDOqJGsRg86kLBMQmlLu0ie4kfAM6YhPY=",
+        "owner": "danielbodart",
+        "repo": "epic-games-launcher",
+        "rev": "4a1298922e6cdc64edec9077e9c312039bd6953d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "danielbodart",
+        "repo": "epic-games-launcher",
+        "type": "github"
+      }
+    },
     "fast": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -888,6 +908,7 @@
         "claude-desktop": "claude-desktop",
         "clonee": "clonee",
         "disko": "disko",
+        "epic-games-launcher": "epic-games-launcher",
         "fast": "fast",
         "helium": "helium",
         "herdr": "herdr",

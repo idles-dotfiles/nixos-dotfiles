@@ -25,6 +25,8 @@ in
 
       programs.gamemode.enable = true;
 
+      programs.epic-games-launcher.enable = true;
+
       # GPU Driver
       hardware.graphics = {
         enable = true;
