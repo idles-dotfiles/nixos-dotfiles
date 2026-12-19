@@ -118,7 +118,7 @@
 
     # Web UI at http://localhost:8188; models live in /var/lib/comfyui/models
     comfyui = {
-      enable = true;
+      enable = false;
       acceleration = "rocm";
     };
 
