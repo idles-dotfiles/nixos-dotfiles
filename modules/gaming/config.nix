@@ -6,6 +6,26 @@
 }:
 let
   cfg = config.workstation.gaming;
+
+  # Horizon launcher (not in nixpkgs): official AppImage from
+  # github.com/horizon-rust/horizon. Bump version + hash to update.
+  horizon-launcher =
+    let
+      pname = "horizon-launcher";
+      version = "0.2.127";
+      src = pkgs.fetchurl {
+        url = "https://github.com/horizon-rust/horizon/releases/download/launcher%40${version}/horizon-launcher-linux-x86_64.AppImage";
+        hash = "sha256-ALnb5AI0qvoxpHIwsGqGFaqCsSAWykgJLT6E5rW/Lwk=";
+      };
+      contents = pkgs.appimageTools.extract { inherit pname version src; };
+    in
+    pkgs.appimageTools.wrapType2 {
+      inherit pname version src;
+      extraInstallCommands = ''
+        install -Dm444 ${contents}/horizon-launcher.desktop -t $out/share/applications
+        cp -r ${contents}/usr/share/icons $out/share/
+      '';
+    };
 in
 {
   config = lib.mkMerge [
@@ -15,7 +35,7 @@ in
         xterm
         prismlauncher
         nvtop
-      ];
+      ] ++ [ horizon-launcher ];
 
       programs.steam = {
         enable = true;
