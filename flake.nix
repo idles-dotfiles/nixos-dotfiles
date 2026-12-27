@@ -61,6 +61,13 @@
       url = "github:danielbodart/epic-games-launcher";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    eac-flake = {
+      # Repo uses SHA-256 git objects, which Nix's git/github fetchers reject;
+      # the GitHub tarball endpoint sidesteps that.
+      url = "https://github.com/albertbogusz/eac-flake/archive/main.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

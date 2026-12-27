@@ -35,6 +35,7 @@ in
         xterm
         prismlauncher
         nvtop
+        sbctl
       ] ++ [ horizon-launcher ];
 
       programs.steam = {
@@ -45,6 +46,19 @@ in
       programs.gamemode.enable = true;
 
       programs.epic-games-launcher.enable = true;
+
+      # Adds a "NixOS (EAC)" boot entry running CachyOS's signed kernel; the
+      # EAC service only runs in that entry. See eac-flake's README.
+      boot.eac.enable = true;
+
+      boot.loader.limine.secureBoot = {
+        enable = true;
+        # No sbctl keys exist yet, so the first rebuild generates them. If the
+        # firmware is in Setup Mode at that point, they're enrolled (with
+        # Microsoft's keys kept) along with CachyOS's key; otherwise run
+        # `sudo eac-enroll-keys` afterwards.
+        autoEnrollKeys.enable = true;
+      };
 
       # GPU Driver
       hardware.graphics = {

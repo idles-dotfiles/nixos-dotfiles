@@ -18,9 +18,10 @@ in
     boot = {
       kernelPackages = shared.kernelOptions.${cfg.kernel};
       loader = {
-        systemd-boot = {
+        limine = {
           enable = true;
-          editor = true;
+          # kernels/initrds live on the ESP (4.9G); keep it from filling up
+          maxGenerations = 20;
         };
         efi.canTouchEfiVariables = true;
       };

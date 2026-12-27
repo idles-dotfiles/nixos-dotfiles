@@ -243,6 +243,23 @@
         "type": "github"
       }
     },
+    "eac-flake": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798272287,
+        "narHash": "sha256-JO6hivxzoS1+EX0Mt3EpB5Xd+22tlWjFrtR3x/IzY8E=",
+        "type": "tarball",
+        "url": "https://github.com/albertbogusz/eac-flake/archive/main.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/albertbogusz/eac-flake/archive/main.tar.gz"
+      }
+    },
     "epic-games-launcher": {
       "inputs": {
         "nixpkgs": [
@@ -908,6 +925,7 @@
         "claude-desktop": "claude-desktop",
         "clonee": "clonee",
         "disko": "disko",
+        "eac-flake": "eac-flake",
         "epic-games-launcher": "epic-games-launcher",
         "fast": "fast",
         "helium": "helium",
