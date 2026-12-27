@@ -115,6 +115,12 @@
       lmstudio.enable = true;
       openskydive.enable = true;
 
+      # Both models are served by LM Studio; download UI-TARS-1.5-7B there first
+      agentS = {
+        enable = true;
+        main.model = "huihui-qwen4-35b-a3b-abliterated";
+      };
+
       ollama.enable = false;
       # Web UI at http://localhost:8188; models live in /var/lib/comfyui/models
       comfyui.enable = false;

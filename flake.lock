@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "agent-s": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798316624,
+        "narHash": "sha256-dKSF4JK1S9PVOrJacb/GdAP1IIUe9xYQbbf/d91eWYw=",
+        "owner": "simular-ai",
+        "repo": "Agent-S",
+        "rev": "2398522ca3d4f321da241a9f67781d63587283b1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "simular-ai",
+        "repo": "Agent-S",
+        "type": "github"
+      }
+    },
     "cachix": {
       "inputs": {
         "devenv": [
@@ -918,6 +934,7 @@
     },
     "root": {
       "inputs": {
+        "agent-s": "agent-s",
         "claude-desktop": "claude-desktop",
         "clonee": "clonee",
         "disko": "disko",

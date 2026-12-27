@@ -382,6 +382,121 @@ in
       };
     };
 
+    # ── Agent S3 ──────────────────────────────────────────────────────────
+    agentS = {
+      enable = mkEnableOption ''
+        Agent S3, a computer-use agent that drives your desktop with a
+        planning model plus a grounding model (UI-TARS) on local or hosted
+        endpoints. It sees and controls the X11 display, so use an X11
+        session; under Wayland it only reaches XWayland windows
+      '';
+
+      logDir = mkOption {
+        type = types.str;
+        default = "\${XDG_STATE_HOME:-$HOME/.local/state}/agent-s";
+        description = "Where Agent S writes its logs. Expanded by the shell at run time.";
+      };
+
+      main = {
+        provider = mkOption {
+          type = types.str;
+          default = "ollama";
+          description = ''
+            Engine for the planning model. "ollama" works for any local
+            OpenAI-compatible server that needs no key (Ollama, LM Studio,
+            llama-server). Others: openai, anthropic, vllm, open_router,
+            gemini, azure, deepseek, qwen.
+          '';
+        };
+
+        model = mkOption {
+          type = types.nullOr types.str;
+          default = null;
+          example = "huihui-qwen4-35b-a3b-abliterated";
+          description = "Planning model. It reads screenshots, so it must accept images.";
+        };
+
+        url = mkOption {
+          type = types.nullOr types.str;
+          default = "http://127.0.0.1:${toString cfg.lmstudio.server.port}/v1";
+          defaultText = lib.literalExpression ''"http://127.0.0.1:''${toString config.workstation.ai.lmstudio.server.port}/v1"'';
+          description = "OpenAI-compatible base URL of the planning model. Null uses the provider's own default.";
+        };
+
+        apiKeyFile = mkOption {
+          type = types.nullOr types.str;
+          default = null;
+          example = "/etc/nixos-secrets/anthropic-api-key";
+          description = "File holding the planning model's API key, read at run time. Not needed for local servers.";
+        };
+
+        temperature = mkOption {
+          type = types.nullOr types.float;
+          default = null;
+          description = "Fixed sampling temperature for the planning model. Null leaves it to Agent S.";
+        };
+      };
+
+      grounding = {
+        provider = mkOption {
+          type = types.str;
+          default = "ollama";
+          description = "Engine for the grounding model; see `main.provider`.";
+        };
+
+        model = mkOption {
+          type = types.str;
+          default = "ui-tars-1.5-7b";
+          description = ''
+            Grounding model that turns "click the Save button" into screen
+            coordinates. UI-TARS-1.5-7B is the one Agent S is tuned for.
+          '';
+        };
+
+        url = mkOption {
+          type = types.str;
+          default = "http://127.0.0.1:${toString cfg.lmstudio.server.port}/v1";
+          defaultText = lib.literalExpression ''"http://127.0.0.1:''${toString config.workstation.ai.lmstudio.server.port}/v1"'';
+          description = "OpenAI-compatible base URL of the grounding model.";
+        };
+
+        apiKeyFile = mkOption {
+          type = types.nullOr types.str;
+          default = null;
+          description = "File holding the grounding model's API key, read at run time. Not needed for local servers.";
+        };
+
+        width = mkOption {
+          type = types.ints.positive;
+          default = 1920;
+          description = "Screenshot width the grounding model's coordinates refer to (1920 for UI-TARS-1.5-7B, 1000 for UI-TARS-72B).";
+        };
+
+        height = mkOption {
+          type = types.ints.positive;
+          default = 1080;
+          description = "Screenshot height the grounding model's coordinates refer to (1080 for UI-TARS-1.5-7B, 1000 for UI-TARS-72B).";
+        };
+      };
+
+      maxTrajectoryLength = mkOption {
+        type = types.ints.positive;
+        default = 8;
+        description = "Screenshots kept in the planning model's context.";
+      };
+
+      localCodeExecution = mkEnableOption ''
+        letting the agent run Python and Bash it writes, directly on this
+        machine (--enable_local_env). Dangerous
+      '';
+
+      extraArgs = mkOption {
+        type = types.listOf types.str;
+        default = [ ];
+        description = "Extra flags passed to every `agent_s` run.";
+      };
+    };
+
     # ── ComfyUI ───────────────────────────────────────────────────────────
     comfyui = {
       enable = mkEnableOption "ComfyUI, a node-based image and video generation server";

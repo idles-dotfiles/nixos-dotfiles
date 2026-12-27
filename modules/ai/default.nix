@@ -10,11 +10,7 @@ let
   cfg = config.workstation.ai;
   user = config.workstation.core.user.name;
 
-  anyGpuTool =
-    cfg.ollama.enable
-    || cfg.lmstudio.enable
-    || cfg.comfyui.enable
-    || cfg.llamaCpp.enable;
+  anyGpuTool = cfg.ollama.enable || cfg.lmstudio.enable || cfg.comfyui.enable || cfg.llamaCpp.enable;
 in
 {
   imports = [
@@ -23,6 +19,7 @@ in
     ./lmstudio.nix
     ./claude-code.nix
     ./openskydive.nix
+    ./agent-s.nix
     ./comfyui.nix
     ./llama-cpp.nix
   ];

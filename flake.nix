@@ -69,6 +69,12 @@
       url = "github:approximatelabs/OpenSkydive";
       flake = false;
     };
+
+    agent-s = {
+      # No flake upstream; packaged in modules/ai/agent-s.nix
+      url = "github:simular-ai/Agent-S";
+      flake = false;
+    };
   };
 
   outputs =
