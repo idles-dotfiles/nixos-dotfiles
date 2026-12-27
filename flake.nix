@@ -65,7 +65,7 @@
     };
 
     openskydive = {
-      # No flake upstream; packaged in modules/lmstudio/lmstudio.nix
+      # No flake upstream; packaged in modules/ai/openskydive.nix
       url = "github:approximatelabs/OpenSkydive";
       flake = false;
     };

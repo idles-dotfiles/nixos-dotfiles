@@ -7,10 +7,6 @@
       enable = lib.mkEnableOption "the clang toolkit";
     };
 
-    claude = {
-      enable = lib.mkEnableOption "the AI harness";
-    };
-
     go = {
       enable = lib.mkEnableOption "the go toolkit";
     };

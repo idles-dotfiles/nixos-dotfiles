@@ -12,8 +12,6 @@
     # All modules are opt-in via `workstation.*` options below
     ../../modules
     ../../desktops
-    # Imported here rather than in modules/default.nix; enabled via workstation.lmstudio below
-    ../../modules/lmstudio/lmstudio.nix
   ];
 
   services.keyd = {
@@ -93,7 +91,6 @@
         unity.enable = false;
         robloxstudio.enable = true;
       };
-      claude.enable = true;
     };
 
     gaming = {
@@ -111,15 +108,17 @@
     obs.enable = true;
     sunshine.enable = true;
 
-    ollama = {
-      enable = false;
-      acceleration = "rocm";
-    };
+    ai = {
+      gpu.backend = "rocm";
 
-    # Web UI at http://localhost:8188; models live in /var/lib/comfyui/models
-    comfyui = {
-      enable = false;
-      acceleration = "rocm";
+      claudeCode.enable = true;
+      lmstudio.enable = true;
+      openskydive.enable = true;
+
+      ollama.enable = false;
+      # Web UI at http://localhost:8188; models live in /var/lib/comfyui/models
+      comfyui.enable = false;
+      llamaCpp.enable = false;
     };
 
     epomaker.enable = true;
@@ -131,11 +130,6 @@
     element.enable = true;
     termius.enable = false;
     sftp.enable = true;
-
-    lmstudio = {
-      enable = true;
-      package = pkgs.lmstudio;
-    };
 
     immich-ml = {
       enable = true;

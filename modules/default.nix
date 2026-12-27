@@ -7,8 +7,7 @@
     ./bluetooth
     ./gaming
     ./virtualization
-    ./ollama
-    ./comfyui
+    ./ai
     ./development
     ./additionalUsers/aariz.nix
     ./obs
