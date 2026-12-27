@@ -34,6 +34,7 @@ in
         steam
         xterm
         prismlauncher
+        heroic
         nvtop
         sbctl
       ] ++ [ horizon-launcher ];
@@ -44,8 +45,6 @@ in
       };
 
       programs.gamemode.enable = true;
-
-      programs.epic-games-launcher.enable = true;
 
       # Adds a "NixOS (EAC)" boot entry running CachyOS's signed kernel; the
       # EAC service only runs in that entry. See eac-flake's README.
