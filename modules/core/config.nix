@@ -44,6 +44,10 @@ in
       shell = pkgs.${shell};
     };
 
+    security.sudo.extraConfig = ''
+      Defaults pwfeedback
+    '';
+
     nixpkgs.config.allowUnfree = cfg.allowUnfree;
 
     environment.systemPackages = with pkgs; [
