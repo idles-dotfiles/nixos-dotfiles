@@ -900,6 +900,22 @@
         "type": "github"
       }
     },
+    "openskydive": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797804984,
+        "narHash": "sha256-QErZiII9Pn4wguEozH+//7FKbbL0V/wa8UtfwG5FzVg=",
+        "owner": "approximatelabs",
+        "repo": "OpenSkydive",
+        "rev": "2f2d22dba34b67c223f39684430e4adb90030dfb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "approximatelabs",
+        "repo": "OpenSkydive",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "claude-desktop": "claude-desktop",
@@ -912,6 +928,7 @@
         "home-manager": "home-manager",
         "look": "look",
         "nixpkgs": "nixpkgs_3",
+        "openskydive": "openskydive",
         "silicate": "silicate",
         "sonora": "sonora",
         "vice": "vice"

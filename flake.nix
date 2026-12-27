@@ -63,6 +63,12 @@
       url = "https://github.com/albertbogusz/eac-flake/archive/main.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    openskydive = {
+      # No flake upstream; packaged in modules/lmstudio/lmstudio.nix
+      url = "github:approximatelabs/OpenSkydive";
+      flake = false;
+    };
   };
 
   outputs =
