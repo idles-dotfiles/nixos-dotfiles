@@ -266,8 +266,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1798272287,
-        "narHash": "sha256-JO6hivxzoS1+EX0Mt3EpB5Xd+22tlWjFrtR3x/IzY8E=",
+        "lastModified": 1798550724,
+        "narHash": "sha256-MAJwoluqrAWZo1CacQmmg9t0V3qy4W9SrEdq9527q3U=",
         "type": "tarball",
         "url": "https://github.com/albertbogusz/eac-flake/archive/main.tar.gz"
       },

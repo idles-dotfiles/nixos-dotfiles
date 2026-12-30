@@ -22,6 +22,12 @@ in
           enable = true;
           # kernels/initrds live on the ESP (4.9G); keep it from filling up
           maxGenerations = 20;
+          # Limine doesn't auto-detect other OSes; Windows shares this ESP
+          extraEntries = ''
+            /Windows
+              protocol: efi
+              path: boot():/EFI/Microsoft/Boot/bootmgfw.efi
+          '';
         };
         efi.canTouchEfiVariables = true;
       };
